@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+:root {
+  --burrow-brown: #2a1f1a;
+  --burrow-deep: #1a1410;
+  --earth-clay: #8b5a3c;
+  --earth-ochre: #c9a86c;
+  --mystery-purple: #4a3f5c;
+  --mystery-deep: #2d2438;
+  --sacred-gold: #d4af37;
+  --sacred-copper: #b87333;
+  --witness-cream: #f5f0e8;
+  --gap-shadow: rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--burrow-deep);
+  color: var(--witness-cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--sacred-gold);
+  color: var(--burrow-deep);
+}
+
+/* The Sacred Chao animation */
+@keyframes chaoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes chaoWobble {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(5deg); }
+  75% { transform: scale(0.95) rotate(-5deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--sacred-gold), var(--sacred-copper), var(--earth-ochre));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--burrow-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--earth-clay);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sacred-copper);
+}
